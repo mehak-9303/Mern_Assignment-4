@@ -1,0 +1,92 @@
+import React, { useState } from "react";
+
+function StudentCard({ name, rollNo, course }) {
+
+    const [status, setStatus] = useState("Absent");
+    const [marks, setMarks] = useState(0);
+
+    function toggleAttendance() {
+        setStatus(status === "Absent" ? "Present" : "Absent");
+    }
+
+    function increaseMarks() {
+        setMarks(marks + 1);
+    }
+
+    function decreaseMarks() {
+        if (marks > 0) {
+            setMarks(marks - 1);
+        }
+    }
+
+    return (
+        <div style={{
+            border: "2px solid black",
+            borderRadius: "10px",
+            padding: "20px",
+            margin: "15px",
+            width: "250px",
+            display: "inline-block",
+            backgroundColor: "white"
+        }}>
+
+            <h2>{name}</h2>
+            <p>Roll No: {rollNo}</p>
+            <p>Course: {course}</p>
+
+            <h3>
+                Attendance:{" "}
+                <span style={{
+                    color: status === "Present" ? "green" : "red"
+                }}>
+                    {status}
+                </span>
+            </h3>
+
+            <button onClick={toggleAttendance}>
+                Toggle Attendance
+            </button>
+
+            <h3>Marks: {marks}</h3>
+
+            <button onClick={increaseMarks}>+1</button>
+            <button onClick={decreaseMarks}>-1</button>
+
+        </div>
+    );
+}
+
+function App() {
+    return (
+        <div style={{
+            textAlign: "center",
+            backgroundColor: "#f2f2f2",
+            minHeight: "100vh",
+            padding: "20px"
+        }}>
+
+            <h1>Student Attendance Cards</h1>
+
+            <StudentCard
+                name="Rahul"
+                rollNo="101"
+                course="BCA"
+            />
+
+            <StudentCard
+                name="Priya"
+                rollNo="102"
+                course="BBA"
+            />
+
+            <StudentCard
+                name="Aman"
+                rollNo="103"
+                course="B.Tech"
+            />
+
+        </div>
+    );
+}
+
+export default App;
